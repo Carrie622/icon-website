@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream Icon Design</title>
+
+<style>
+body {
+    background-color: #e6cbe3;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 700px;
+    margin: 40px auto;
+}
+
+.grid img {
+    width: 100%;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.grid img:hover {
+    transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<h1>Dream Icon</h1>
+
+<div class="grid">
+
+<img class="icon" src="img/eye1.png" data-img1="eye1.png" data-img2="eye2.png" data-sound="eye.wav">
+<img class="icon" src="img/moon1.png" data-img1="moon1.png" data-img2="moon2.png" data-sound="moon.wav">
+<img class="icon" src="img/star1.png" data-img1="star1.png" data-img2="star2.png" data-sound="star.wav">
+<img class="icon" src="img/door1.png" data-img1="door1.png" data-img2="door2.png" data-sound="door.wav">
+
+<img class="icon" src="img/candle1.png" data-img1="candle1.png" data-img2="candle2.png" data-sound="candle.wav">
+<img class="icon" src="img/ball1.png" data-img1="ball1.png" data-img2="ball2.png" data-sound="ball.wav">
+
+<img class="icon" src="img/clock1.png" data-img1="clock1.png" data-img2="clock2.png" data-sound="clock.wav">
+<img class="icon" src="img/water1.png" data-img1="water1.png" data-img2="water2.png" data-sound="water.wav">
+<img class="icon" src="img/fish1.png" data-img1="fish1.png" data-img2="fish2.png" data-sound="fish.wav">
+
+</div>
+
+<script>
+const icons = document.querySelectorAll(".icon");
+
+icons.forEach(icon => {
+
+    
+    const sound = new Audio("sound/" + icon.dataset.sound);
+
+    icon.onpointerdown = () => {
+
+        
+        sound.currentTime = 0;
+        sound.play();
+
+        
+        if (icon.src.includes(icon.dataset.img1)) {
+            icon.src = "img/" + icon.dataset.img2;
+        } else {
+            icon.src = "img/" + icon.dataset.img1;
+        }
+
+    };
+
+});
+</script>
+
+</body>
+</html>
